@@ -151,8 +151,9 @@ h1{font-size:clamp(70px,9.2vw,132px);line-height:.84}
   h1{font-size:clamp(62px,16vw,90px);line-height:.86;margin:18px 0 16px;letter-spacing:-.025em}
   .eyebrow{font-size:9px;letter-spacing:.13em}
   .hero-copy{font-size:14px;line-height:1.7;max-width:100%}
-  .hero-actions{margin-top:22px;gap:10px}
-  .hero-actions .btn{justify-content:center;min-height:46px;padding:12px 15px;font-size:10px}
+  .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:46px 46px;min-height:102px;margin-top:22px;gap:10px}
+  .hero-actions .btn{justify-content:center;min-height:46px;padding:12px 10px;font-size:10px;white-space:nowrap}
+  .hero-actions .btn:last-child{grid-column:1/-1}
   .hero-meta{margin-top:22px;font-size:10px}
   .section{padding:54px 0}
   .section-head{display:block;margin-bottom:22px}
@@ -190,7 +191,8 @@ h1{font-size:clamp(70px,9.2vw,132px);line-height:.84}
   .back-top{right:14px;bottom:14px}
 }
 @media(max-width:380px){
-  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,46px);min-height:158px}
+  .hero-actions .btn:last-child{grid-column:auto}
   .hero-actions .btn{width:100%}
   .education,.skills-grid{grid-template-columns:1fr}
   .expert-card h3{font-size:15px}
@@ -341,7 +343,7 @@ body.presentation-open{overflow:hidden}
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#home">KG<span>.</span></a><nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#project-presentation" class="presentation-nav" data-open-presentation>Presentation</a><a href="#contact">Contact</a></nav><a class="nav-cta resume-nav" href="/resume.pdf" download="Karthikeya_Gurram_AI_Engineer_Resume.pdf">DOWNLOAD RESUME ↓</a><button class="menu" id="menu" aria-label="Toggle navigation">☰</button></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div class="hero-content"><div class="open-badge"><i></i>Open to full-time AI roles &amp; freelance</div><div class="eyebrow">AI AUTOMATION · LLM APPS · FULL-STACK</div><h1><span class="line">BUILDING <span class="dim">AI</span></span><span class="line">THAT <span class="dim">WORKS</span></span></h1><p class="hero-copy">I'm an AI automation and full-stack developer. I build <strong>LLM-powered tools and automated workflows</strong> — from invoice generation to booking systems — and ship them to production.</p><div class="hero-actions"><a class="btn primary" href="mailto:karthikeyanetha7@gmail.com?subject=Hiring%20%2F%20Freelance%20enquiry">HIRE ME / FREELANCE ↗</a><a class="btn" href="#projects">EXPLORE MY WORK ↗</a><a class="btn resume-btn" href="/resume.pdf" download="Karthikeya_Gurram_AI_Engineer_Resume.pdf">DOWNLOAD RESUME ↓</a></div><div class="hero-meta"><div class="orbit">✳</div><span>Available for remote &amp; freelance work.<br><span style="color:#dce8df">Hyderabad, India</span></span></div></div>
-<div class="portrait-wrap" aria-label="Portrait of Karthikeya Gurram">
+<div class="portrait-wrap">
   <div class="portrait-glow"></div>
   <div class="portrait" aria-hidden="true">
     <img decoding="async" class="portrait-backdrop" width="900" height="1004" src="assets/karthikeya-portrait.jpg" alt="" aria-hidden="true" loading="eager">
