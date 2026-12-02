@@ -28,7 +28,7 @@ I'm particularly interested in:
 
 An AI-powered application that simplifies business document creation. It helps generate invoices, quotations, receipts, purchase orders, and other business documents with PDF generation capabilities.
 
-Technologies: React.js, Node.js, Express.js, MongoDB Atlas, Claude API, FastAPI and WeasyPrint.
+Technologies: React.js, Node.js, Express.js, MongoDB Atlas, Groq API (Llama 3.3), FastAPI and WeasyPrint.
 
 [Explore the Project](https://github.com/Karthikeyanetha1/InvoiceAI)
 
