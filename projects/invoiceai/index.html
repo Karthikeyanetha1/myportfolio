@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050806">
+  <meta name="description" content="Explore InvoiceAI, a full-stack AI-assisted business document generator by Karthikeya Gurram. Create and manage invoices, quotations, receipts and purchase orders, then export polished PDFs.">
+  <title>InvoiceAI | AI Business Document Generator — Karthikeya Gurram</title>
+  <link rel="canonical" href="https://karthikeyagurram.vercel.app/projects/invoiceai/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Karthikeya Gurram Portfolio">
+  <meta property="og:title" content="InvoiceAI — AI-Assisted Business Document Generator">
+  <meta property="og:description" content="A full-stack application for creating, managing and exporting business documents with AI-assisted drafting and PDF generation.">
+  <meta property="og:url" content="https://karthikeyagurram.vercel.app/projects/invoiceai/">
+  <meta property="og:image" content="https://karthikeyagurram.vercel.app/assets/invoiceai-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InvoiceAI — AI-Assisted Business Document Generator">
+  <meta name="twitter:description" content="A full-stack application for AI-assisted business document drafting and PDF export.">
+  <meta name="twitter:image" content="https://karthikeyagurram.vercel.app/assets/invoiceai-preview.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#050806;--panel:#0d1710;--green:#00e676;--mint:#8cf7b8;--text:#f4fff7;--muted:#a4b7aa;--line:#17432c;--display:'Barlow Condensed',sans-serif;--body:'Inter',sans-serif;--mono:'DM Mono',monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 5%,rgba(0,230,118,.11),transparent 30%),var(--bg);color:var(--text);font-family:var(--body);line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 44px));margin:auto}
+    .top{height:76px;border-bottom:1px solid rgba(82,245,154,.12);display:flex;align-items:center;justify-content:space-between}.brand{font:700 23px var(--display);letter-spacing:.08em}.brand span{color:var(--green)}.back{font:11px var(--mono);color:var(--mint);border:1px solid var(--line);padding:10px 15px;border-radius:99px}
+    .hero{padding:90px 0 72px}.eyebrow,.kicker{font:11px var(--mono);letter-spacing:.18em;color:var(--green);text-transform:uppercase}.hero h1{font:800 clamp(64px,11vw,112px)/.88 var(--display);letter-spacing:-.025em;text-transform:uppercase;margin:22px 0}.hero h1 span{color:var(--green)}.lead{max-width:720px;color:var(--muted);font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;padding:12px 18px;border-radius:99px;background:var(--green);color:#03150b;font-size:12px;font-weight:700}.btn.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+    .preview{margin:12px 0 78px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#102018,#07100b);box-shadow:0 24px 90px #0008}.preview img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover}.preview figcaption{padding:12px 18px;color:var(--muted);font:10px var(--mono);letter-spacing:.1em}
+    section{padding:0 0 70px}.section-title{font:600 clamp(34px,5vw,52px)/1 var(--display);text-transform:uppercase;margin:10px 0 22px}.section-title span{color:var(--green)}.copy{max-width:790px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(16,26,19,.9),rgba(8,14,11,.75));padding:24px;border-radius:8px}.card h3{font:600 26px var(--display);margin:0 0 8px}.card p,.card li{color:var(--muted);font-size:13px}.card ul{padding-left:18px;margin-bottom:0}.stack{display:flex;flex-wrap:wrap;gap:9px}.chip{font:10px var(--mono);padding:8px 11px;border:1px solid rgba(82,245,154,.22);border-radius:3px;color:#c8d8ce;background:rgba(0,230,118,.04)}
+    .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:step}.flow div{position:relative;padding:18px;border:1px solid var(--line);background:var(--panel);font-size:12px;color:var(--muted)}.flow div:before{counter-increment:step;content:'0' counter(step);display:block;color:var(--green);font:11px var(--mono);margin-bottom:12px}.note{border-left:2px solid var(--green);padding:5px 0 5px 18px;color:var(--muted);font-size:13px}.footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:680px){.hero{padding:65px 0 48px}.grid{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,1fr)}.preview{margin-bottom:60px}.lead{font-size:15px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"SoftwareApplication",
+    "name":"InvoiceAI",
+    "applicationCategory":"BusinessApplication",
+    "operatingSystem":"Web",
+    "description":"A full-stack application for AI-assisted drafting, management and PDF export of business documents including invoices, quotations, receipts, purchase orders and custom forms.",
+    "author":{"@type":"Person","name":"Karthikeya Gurram","url":"https://karthikeyagurram.vercel.app/"},
+    "programmingLanguage":["JavaScript","Python"],
+    "softwareRequirements":"Modern web browser",
+    "featureList":["AI-assisted document drafting","Document editing and management","Automatic subtotal, GST and total calculations","Dashboard with document search and filters","JWT authentication","PDF export using FastAPI and WeasyPrint"]
+  }
+  </script>
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="/" aria-label="Karthikeya Gurram home">KG<span>.</span></a>
+    <a class="back" href="/#projects">← BACK TO PORTFOLIO</a>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">PROJECT 01 · AI AUTOMATION · FULL-STACK</div>
+      <h1>INVOICE<span>AI</span></h1>
+      <p class="lead">An AI-assisted business document platform that turns natural-language instructions into editable document drafts, helps manage business paperwork, and exports polished PDFs.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/Karthikeyanetha1/InvoiceAI" target="_blank" rel="noopener noreferrer">VIEW SOURCE CODE ↗</a>
+        <a class="btn alt" href="/#projects">EXPLORE OTHER PROJECTS</a>
+      </div>
+    </section>
+
+    <figure class="preview">
+      <img src="../../assets/invoiceai-preview.jpg" alt="InvoiceAI application dashboard preview" width="1160" height="584" fetchpriority="high">
+      <figcaption>INVOICEAI · APPLICATION PREVIEW</figcaption>
+    </figure>
+
+    <section>
+      <div class="kicker">01 / THE PROBLEM</div>
+      <h2 class="section-title">Less time formatting. <span>More time running business.</span></h2>
+      <p class="copy">Small businesses often prepare invoices, quotations, receipts and purchase orders manually using spreadsheets or word-processing tools. InvoiceAI brings document drafting, editing, calculations and PDF export into one application. Users can start with a regular form or ask the AI assistant to prepare an initial draft.</p>
+    </section>
+
+    <section>
+      <div class="kicker">02 / WHAT I BUILT</div>
+      <h2 class="section-title">One workflow for <span>business documents.</span></h2>
+      <div class="grid">
+        <article class="card"><h3>AI-assisted drafts</h3><p>Describe the document in plain language. The application requests structured draft data from Groq's Llama 3.3 model, which users can review and edit before saving.</p></article>
+        <article class="card"><h3>Document management</h3><p>Create, view, edit, delete, search and filter business documents from a central dashboard.</p></article>
+        <article class="card"><h3>Calculations</h3><p>Work with line items and automatically calculate subtotals, GST or tax, and final totals.</p></article>
+        <article class="card"><h3>PDF export</h3><p>A separate Python service built with FastAPI and WeasyPrint renders documents into downloadable PDF files.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">03 / DOCUMENT TYPES</div>
+      <h2 class="section-title">A range of everyday <span>documents.</span></h2>
+      <div class="stack">
+        <span class="chip">Invoices</span><span class="chip">Quotations</span><span class="chip">Receipts</span><span class="chip">Purchase Orders</span><span class="chip">Custom Forms</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">04 / HOW IT WORKS</div>
+      <h2 class="section-title">From prompt to <span>PDF.</span></h2>
+      <div class="flow">
+        <div>Enter a natural-language instruction or fill in a document form.</div>
+        <div>The React interface sends the request to the Node.js and Express API.</div>
+        <div>AI-assisted structured data is returned for review and editing.</div>
+        <div>The Python PDF service renders the final document for export.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">05 / TECHNOLOGY</div>
+      <h2 class="section-title">Built with <span>these tools.</span></h2>
+      <div class="stack">
+        <span class="chip">React 18</span><span class="chip">Vite</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">MongoDB Atlas</span><span class="chip">Groq API</span><span class="chip">Llama 3.3</span><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">WeasyPrint</span><span class="chip">JWT</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">06 / ENGINEERING FOCUS</div>
+      <h2 class="section-title">AI output with <span>human review.</span></h2>
+      <p class="copy">Generated content is treated as a starting point, not a final authority. Users can inspect and edit the draft before saving or exporting it. The project brought together a React interface, an Express API, a database, an external language-model API and a separate PDF-rendering service.</p>
+      <p class="note">This portfolio page describes the implemented workflow and does not claim measured accuracy, generation speed, revenue impact or production usage figures.</p>
+    </section>
+
+    <section>
+      <div class="kicker">07 / SOURCE</div>
+      <h2 class="section-title">Explore the <span>code.</span></h2>
+      <p class="copy">Review the source repository for implementation details, setup instructions and the project structure.</p>
+      <div class="actions"><a class="btn" href="https://github.com/Karthikeyanetha1/InvoiceAI" target="_blank" rel="noopener noreferrer">OPEN IN GITHUB ↗</a></div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>© <span id="year">2026</span> Karthikeya Gurram</span>
+    <a href="/">BACK TO KARTHIKEYA'S PORTFOLIO ↑</a>
+  </footer>
+</body>
+</html>
